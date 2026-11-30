@@ -4,6 +4,7 @@
     text = ''
       ${import ../../common/niri/config.nix {
         centerFocusedColumn = "never";
+        defaultColumnWidth = 0.5;
       }}
 
       output "DP-2" {
