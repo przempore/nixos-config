@@ -2,7 +2,9 @@
 {
   home.file.".config/niri/config.kdl" = lib.mkForce {
     text = ''
-      ${import ../../common/niri/config.nix}
+      ${import ../../common/niri/config.nix {
+        centerFocusedColumn = "never";
+      }}
 
       output "DP-2" {
           mode "3840x1600@144"
