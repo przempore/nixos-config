@@ -2,11 +2,12 @@
 {
   home.packages = with pkgs; [
     feh
+    imv
   ];
 
   xdg.mimeApps.defaultApplications = {
-    "image/jpeg" = [ "feh.desktop" ];
-    "image/png" = [ "feh.desktop" ];
+    "image/jpeg" = [ "imv.desktop" ];
+    "image/png" = [ "imv.desktop" ];
   };
 
   home.file.".background-image" = {
