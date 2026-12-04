@@ -6,10 +6,6 @@ let
     mkdir -p "$out"
     cp -R "${inputs.doom-config}/." "$out/"
     chmod -R u+w "$out"
-    # Nixpkgs Ghostel exposes ghostel-mode-map; Windows uses a newer map name.
-    substituteInPlace "$out/config.el" \
-      --replace-fail ':map ghostel-semi-char-mode-map' \
-      ':map ghostel-mode-map'
     substituteInPlace "$out/packages.el" \
       --replace-fail '(package! claudemacs' \
       '(package! claudemacs :pin "354ba3537401b4dc35012b46d24d70028ff9c197"'
@@ -27,18 +23,14 @@ let
       --replace-fail ':repo "magus/modus-catppuccin"' \
       ':repo "https://gitlab.com/magus/modus-catppuccin.git"'
   '';
-  # Pin the complete pair to reuse the installed Ghostel native module.
-  pkgs-emacs = import inputs.nixpkgs-emacs {
-    system = pkgs.stdenv.hostPlatform.system;
-  };
-  pinnedEmacsPackages = pkgs-emacs.emacsPackagesFor pkgs-emacs.emacs-pgtk;
+  unstableEmacsPackages = pkgs-unstable.emacsPackagesFor pkgs-unstable.emacs-pgtk;
 in
 {
   imports = [ inputs.nix-doom-emacs-unstraightened.homeModule ];
 
   programs.doom-emacs = {
     enable = true;
-    emacs = pkgs-emacs.emacs-pgtk;
+    emacs = pkgs-unstable.emacs-pgtk;
     doomDir = nixosDoomConfig;
     doomLocalDir = "${config.home.homeDirectory}/.cache/doom";
     # Adapt packages to the pinned Doom configuration.
@@ -49,7 +41,7 @@ in
       });
       # Doom's :term ghostel +everywhere module uses ghostel-comint-mode,
       # which is missing from the older Ghostel in the stable package set.
-      ghostel = pinnedEmacsPackages.ghostel;
+      ghostel = unstableEmacsPackages.ghostel;
       claudemacs = esuper.claudemacs.overrideAttrs (old: {
         packageRequires = lib.unique (
           (old.packageRequires or [ ]) ++ [
@@ -63,7 +55,7 @@ in
           (old.packageRequires or [ ]) ++ [ esuper.request esuper.magit ]
         );
       });
-      evil-ghostel = pinnedEmacsPackages.evil-ghostel;
+      evil-ghostel = unstableEmacsPackages.evil-ghostel;
     };
     extraPackages = epkgs: [
       epkgs.nix-mode
