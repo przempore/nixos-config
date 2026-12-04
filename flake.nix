@@ -27,7 +27,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager-unstable.url = "github:nix-community/home-manager";
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    rex-attach = {
+      url = "github:nivox/rex-attach";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     doom-config = {
+      # url = "path:/home/przemek/Projects/doom-config";
       url = "git+ssh://git@github.com/przempore/doom-config.git?ref=main";
       flake = false;
     };

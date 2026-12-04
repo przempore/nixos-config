@@ -19,6 +19,9 @@ let
       --replace-fail '(package! window-stool' \
       '(package! window-stool :pin "deb8200f7a6bcfb3a317c62f637e56d2c5af7263"'
     substituteInPlace "$out/packages.el" \
+      --replace-fail '(package! rexel' \
+      '(package! rexel :pin "da3f45691d92d0fc0d12216b47ecc03caf17dfa7"'
+    substituteInPlace "$out/packages.el" \
       --replace-fail ':host gitlab' ':host nil' \
       --replace-fail ':repo "magus/modus-catppuccin"' \
       ':repo "https://gitlab.com/magus/modus-catppuccin.git"'

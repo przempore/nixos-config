@@ -290,11 +290,11 @@
     "doom-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1796089487,
-        "narHash": "sha256-4Qh97V6TbYru1REVmdycgj8K5v7tHmcfjiuiA7jWfIw=",
+        "lastModified": 1796413557,
+        "narHash": "sha256-C9xBuKM4MNY4lsf+giEcyOu/KDnSUXB8fAEowq0p1OY=",
         "ref": "main",
-        "rev": "efe70e6cc4a351793536677fd5b68179b4af6720",
-        "revCount": 50,
+        "rev": "dbe1ed7189a8c747fd0058818df1a07e739a8ad3",
+        "revCount": 53,
         "type": "git",
         "url": "ssh://git@github.com/przempore/doom-config.git"
       },
@@ -1540,6 +1540,44 @@
         "url": "ssh://git@github.com/przempore/OrgBrain.git"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796314905,
+        "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
+      }
+    },
+    "rex-attach": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ],
+        "rust-overlay": "rust-overlay_7"
+      },
+      "locked": {
+        "lastModified": 1795557255,
+        "narHash": "sha256-A3xixh3RafefJMuuSlNVnSYXy0OTCCwlLiak9v35kZc=",
+        "owner": "nivox",
+        "repo": "rex-attach",
+        "rev": "444ba54c89a666b4d308ff1ccdb2fdcc8997207f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nivox",
+        "repo": "rex-attach",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "aquarium-monitor": "aquarium-monitor",
@@ -1560,6 +1598,8 @@
         "noctalia": "noctalia",
         "nvim-config": "nvim-config",
         "orgbrain": "orgbrain",
+        "rex": "rex",
+        "rex-attach": "rex-attach",
         "sonora": "sonora",
         "sops-nix": "sops-nix",
         "zen-browser": "zen-browser"
@@ -1697,6 +1737,27 @@
     "rust-overlay_7": {
       "inputs": {
         "nixpkgs": [
+          "rex-attach",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794303164,
+        "narHash": "sha256-UZMtOt43/HRVssXPSuPv8t11Toq9+CjyWUfYQ3tqGVE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "89750a2ef1c6a44db9f4251b16c23deffdcfddff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_8": {
+      "inputs": {
+        "nixpkgs": [
           "sonora",
           "nixpkgs"
         ]
@@ -1719,7 +1780,7 @@
       "inputs": {
         "crane": "crane",
         "nixpkgs": "nixpkgs_11",
-        "rust-overlay": "rust-overlay_7"
+        "rust-overlay": "rust-overlay_8"
       },
       "locked": {
         "lastModified": 1796314052,

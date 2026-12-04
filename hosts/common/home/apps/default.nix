@@ -13,6 +13,7 @@
     ./nvim
     ./packages.nix
     ./ranger.nix
+    ./rex.nix
     ./starship.nix
     ./superfile.nix
     ./tmux.nix
