@@ -1,0 +1,27 @@
+The compatibility aliases make the global modes pick up the local keymaps
+by default. Give the global modes an explicit nil keymap so local mode
+exclusions (including Magit) control whether the bindings are active.
+
+--- a/evil-snipe.el
++++ b/evil-snipe.el
+@@ -677,13 +677,18 @@
+   :group 'evil-snipe
+   (if evil-snipe-override-local-mode (evil-snipe--normalize-keymaps)))
+ 
++(defvar evil-snipe--global-mode-map nil
++  "Global modes have no keymap; bindings belong to the local modes.")
++
+ ;;;###autoload
+ (define-globalized-minor-mode evil-snipe-mode
+-  evil-snipe-local-mode evil-snipe-turn-on-mode)
++  evil-snipe-local-mode evil-snipe-turn-on-mode
++  :keymap evil-snipe--global-mode-map)
+ 
+ ;;;###autoload
+ (define-globalized-minor-mode evil-snipe-override-mode
+-  evil-snipe-override-local-mode evil-snipe-turn-on-override-mode)
++  evil-snipe-override-local-mode evil-snipe-turn-on-override-mode
++  :keymap evil-snipe--global-mode-map)
+ 
+ (provide 'evil-snipe)
+ ;;; evil-snipe.el ends here

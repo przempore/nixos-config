@@ -41,8 +41,12 @@ in
     emacs = pkgs-emacs.emacs-pgtk;
     doomDir = nixosDoomConfig;
     doomLocalDir = "${config.home.homeDirectory}/.cache/doom";
-    # These packages use dependencies absent from their package headers.
+    # Adapt packages to the pinned Doom configuration.
     emacsPackageOverrides = eself: esuper: {
+      # Global keymap aliases otherwise bypass Snipe's per-buffer exclusions.
+      evil-snipe = esuper.evil-snipe.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./evil-snipe-global-keymaps.patch ];
+      });
       # Doom's :term ghostel +everywhere module uses ghostel-comint-mode,
       # which is missing from the older Ghostel in the stable package set.
       ghostel = pinnedEmacsPackages.ghostel;
