@@ -77,6 +77,7 @@
       chromium
       ollama
     ];
+    linger = true;
   };
 
   # This value determines the NixOS release from which the default
