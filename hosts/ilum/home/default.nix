@@ -31,6 +31,14 @@ in
     ]);
   };
 
+  # Make this machine's Rex server reachable on the tailnet as
+  # https://rex-ilum.tailb9a1a1.ts.net (embedded tsnet node, owner-only access).
+  # ilum-only: rex.nix is shared by every host.
+  services.rex.tailscale = {
+    enable = true;
+    hostname = "rex-ilum";
+  };
+
   services.picom.settings = {
     vsync = true;
   };
