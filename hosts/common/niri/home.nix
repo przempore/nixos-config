@@ -1,6 +1,9 @@
-{ ... }:
+{ pkgs, ... }:
 {
   imports = [ ../home/desktop/noctalia.nix ];
+
+  # dmenu_run-style prompt (Mod+M) for typing commands with arguments.
+  home.packages = [ pkgs.wmenu ];
 
   home.file.".config/niri/config.kdl".text = import ./config.nix { };
 
