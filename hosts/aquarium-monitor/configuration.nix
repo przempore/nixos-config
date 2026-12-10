@@ -113,6 +113,8 @@
     key = "hey_layer_credential_key";
   };
 
+  # If the Gmail token expires (Auth(ReauthenticationRequired)) the service
+  # fails at startup and breaks deploys; re-run hey-layer-login (above).
   services.hey-layer = {
     enable = true;
     tailnetHost = "aquarium-monitor.tailb9a1a1.ts.net";
