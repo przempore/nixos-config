@@ -84,6 +84,11 @@
       perSystem = { system, pkgs, ... }: {
         formatter = pkgs.nixpkgs-fmt;
 
+        # Same derivation aquarium-monitor serves; build it alone with `nix build .#organice`.
+        packages.organice = pkgs.callPackage ./hosts/aquarium-monitor/organice/package.nix {
+          webdavUrl = "https://aquarium-monitor.tailb9a1a1.ts.net/dav";
+        };
+
         devShells.default = pkgs.mkShell {
           buildInputs = (with pkgs; [
             # Essential tools for NixOS config management
