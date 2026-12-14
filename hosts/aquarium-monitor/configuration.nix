@@ -10,7 +10,6 @@
       ../common/base.nix
       ../common/keyboard
       ./hardware-configuration.nix
-      ./organice
       inputs.aquarium-monitor.nixosModules.default
       inputs.orgbrain.nixosModules.default
       inputs.hey-mirror.nixosModules.default
@@ -100,13 +99,7 @@
     };
   };
 
-  # HEY layer: DISABLED 2026-12-13. Its slot, https://aquarium-monitor.tailb9a1a1.ts.net
-  # (tailscale serve :443), now serves Organice (./organice). hey-layer cannot move to another
-  # port: its module asserts httpsPort == 443 because the server checks Origin. To bring it
-  # back, move Organice to :8443 first, then set enable = true below.
-  # The stored Gmail sign-in in /var/lib/hey-layer stays; it may need hey-layer-login again.
-  #
-  # Was: the owner's Gmail and Calendar at
+  # HEY layer: the owner's Gmail and Calendar at
   # https://aquarium-monitor.tailb9a1a1.ts.net (tailnet only, owner's login only).
   # Sign in from the laptop:
   #   ssh -t -L 8765:127.0.0.1:8765 przemek@aquarium-monitor sudo hey-layer-login
@@ -123,7 +116,7 @@
   # If the Gmail token expires (Auth(ReauthenticationRequired)) the service
   # fails at startup and breaks deploys; re-run hey-layer-login (above).
   services.hey-layer = {
-    enable = false;
+    enable = true;
     tailnetHost = "aquarium-monitor.tailb9a1a1.ts.net";
     tailnetUser = "przempore@gmail.com";
     clientConfigFile = config.sops.secrets."hey-layer/client-config".path;
