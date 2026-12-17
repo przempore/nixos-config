@@ -17,6 +17,7 @@ let
     "docker-28.5.2"
     "electron-39.8.10"
     "pnpm-10.29.2"
+    "cloud-hypervisor-53.1"
   ];
 
   # Import nixpkgs with unfree/insecure config for Home Manager evaluation as well
